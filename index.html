@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ben Chanvy — Third-year Information Technology student at Royal University of Phnom Penh. Projects, skills, graphic design, and contact." />
+  <title>Ben Chanvy | IT Student & Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0b0d10',
+            panel: '#14181e',
+            line: '#252b33',
+            muted: '#9aa3ad',
+            accent: '#8F1D1E',
+            accent2: '#c44b4d'
+          },
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; }
+    h1,h2,h3,.display { font-family: 'Space Grotesk', sans-serif; }
+    .grid-bg {
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+    .glass { background: rgba(20,24,30,.78); backdrop-filter: blur(14px); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .project-card:hover .project-arrow { transform: translate(4px,-4px); }
+    .project-arrow { transition: transform .2s ease; }
+    .skill-fill { transform-origin: left; animation: fill .9s ease both; }
+    @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    ::selection { background: #8F1D1E; color: white; }
+  </style>
+</head>
+<body class="bg-ink text-slate-100 antialiased">
+  <div class="fixed inset-0 grid-bg pointer-events-none -z-0"></div>
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-white/5 glass">
+    <nav class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="display font-bold tracking-tight text-lg">BC<span class="text-accent2">.</span></a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+        <a class="hover:text-white transition" href="#about">About</a>
+        <a class="hover:text-white transition" href="#skills">Skills</a>
+        <a class="hover:text-white transition" href="#projects">Projects</a>
+        <a class="hover:text-white transition" href="#designs">Graphic Design</a>
+        <a class="hover:text-white transition" href="#journey">Journey</a>
+        <a class="hover:text-white transition" href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="hidden md:inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold hover:bg-accent2 transition">Let's connect <span>↗</span></a>
+      <button id="menuBtn" class="md:hidden p-2 text-slate-200" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/5 px-5 py-4 space-y-3 text-sm bg-ink/95">
+      <a class="block" href="#about">About</a>
+      <a class="block" href="#skills">Skills</a>
+      <a class="block" href="#projects">Projects</a>
+      <a class="block" href="#designs">Graphic Design</a>
+      <a class="block" href="#journey">Journey</a>
+      <a class="block" href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <section id="home" class="min-h-screen max-w-6xl mx-auto px-5 md:px-8 pt-28 md:pt-32 pb-20 flex flex-col items-center justify-center text-center">
+      <div class="reveal inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.03] px-3 py-2 text-xs text-slate-300 mb-8">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Third-year IT student · Phnom Penh, Cambodia
+      </div>
+
+      <!-- Big Centered Profile Image -->
+      <div class="reveal relative mb-8">
+        <div class="absolute -inset-3 rounded-[2rem] border border-accent/40 rotate-3"></div>
+        <div class="relative w-56 sm:w-64 md:w-72 aspect-[4/5] rounded-[1.75rem] border border-white/10 overflow-hidden bg-panel shadow-2xl">
+          <img
+            src="assets/profile.jpeg"
+            alt="Ben Chanvy professional portrait"
+            class="w-full h-full object-cover object-top"
+          />
+        </div>
+      </div>
+
+      <div class="reveal max-w-2xl">
+        <p class="text-accent2 text-sm font-semibold tracking-[.22em] uppercase mb-3">Hello, I'm</p>
+        <h1 class="display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight">
+          Ben <span class="text-slate-500">Chanvy</span><span class="text-accent2">.</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl text-slate-300 mt-5 font-medium">
+          Building ideas into <span class="text-white">useful digital experiences.</span>
+        </h2>
+        <p class="text-muted leading-8 mt-5">
+          An Information Technology student at the Royal University of Phnom Penh, exploring full-stack web development, mobile apps, graphic design, and networking through hands-on projects.
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 mt-8">
+          <a href="#projects" class="rounded-full bg-accent hover:bg-accent2 transition px-6 py-3 text-sm font-semibold">Explore my work <span class="ml-2">↗</span></a>
+          <a href="#designs" class="rounded-full border border-white/15 hover:border-white/40 transition px-6 py-3 text-sm font-semibold">Adobe designs</a>
+          <a href="#contact" class="rounded-full border border-white/15 hover:border-white/40 transition px-6 py-3 text-sm font-semibold">Contact me</a>
+        </div>
+        <div class="flex flex-wrap justify-center items-center gap-6 mt-10 text-xs text-muted">
+          <span class="flex items-center gap-2"><span class="text-accent2">✦</span> Curious learner</span>
+          <span class="flex items-center gap-2"><span class="text-accent2">✦</span> Project-focused</span>
+          <span class="flex items-center gap-2"><span class="text-accent2">✦</span> Team-oriented</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="py-24 border-t border-white/5 bg-[#101318]/80">
+      <div class="max-w-6xl mx-auto px-5 md:px-8">
+        <div class="reveal max-w-3xl">
+          <p class="text-accent2 text-xs tracking-[.25em] uppercase font-bold">01 / About me</p>
+          <h2 class="display text-3xl md:text-4xl font-bold mt-4">A student mindset.<br><span class="text-slate-500">A builder's curiosity.</span></h2>
+          <p class="text-muted leading-8 mt-7">I am a third-year Information Technology student at the Royal University of Phnom Penh. I enjoy learning how systems work, solving problems, and creating projects that connect classroom knowledge with practical use.</p>
+          <p class="text-muted leading-8 mt-4">My learning journey includes programming, databases, PHP &amp; Laravel, mobile development with Kotlin &amp; Firebase, graphic design with Adobe Photoshop &amp; Illustrator, and basic networking. I am continuing to strengthen my technical foundation while developing communication, teamwork, and self-learning skills.</p>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4 mt-14">
+          <div class="reveal rounded-2xl border border-white/8 bg-panel p-6"><p class="text-accent2 text-2xl">01</p><h3 class="font-semibold mt-4">Learn</h3><p class="text-sm text-muted leading-6 mt-2">Understand the concepts behind the tools, not just how to use them.</p></div>
+          <div class="reveal rounded-2xl border border-white/8 bg-panel p-6"><p class="text-accent2 text-2xl">02</p><h3 class="font-semibold mt-4">Build</h3><p class="text-sm text-muted leading-6 mt-2">Turn ideas and academic assignments into working projects.</p></div>
+          <div class="reveal rounded-2xl border border-white/8 bg-panel p-6"><p class="text-accent2 text-2xl">03</p><h3 class="font-semibold mt-4">Improve</h3><p class="text-sm text-muted leading-6 mt-2">Review, test, document, and keep improving with every project.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="py-24">
+      <div class="max-w-6xl mx-auto px-5 md:px-8">
+        <div class="reveal">
+          <p class="text-accent2 text-xs tracking-[.25em] uppercase font-bold">02 / Toolkit</p>
+          <h2 class="display text-3xl md:text-4xl font-bold mt-4">Skills I'm growing.</h2>
+          <p class="text-muted mt-4 max-w-xl leading-7">A snapshot of the technologies and working skills I have studied or used in projects. I am continuously learning and improving.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12 mt-14">
+          <div class="reveal space-y-6">
+            <h3 class="font-semibold text-lg">Development &amp; technology</h3>
+            <div><div class="flex justify-between text-sm mb-2"><span>PHP &amp; Laravel</span><span class="text-emerald-400">Completed</span></div><div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="skill-fill h-full bg-accent2 rounded-full w-[85%]"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-2"><span>Mobile App (Kotlin + Firebase)</span><span class="text-emerald-400">Completed</span></div><div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="skill-fill h-full bg-accent2 rounded-full w-[82%]"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-2"><span>HTML, CSS &amp; JavaScript</span><span class="text-muted">Project experience</span></div><div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="skill-fill h-full bg-accent2 rounded-full w-[78%]"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-2"><span>Java</span><span class="text-muted">Working knowledge</span></div><div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="skill-fill h-full bg-accent2 rounded-full w-[72%]"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-2"><span>C++</span><span class="text-muted">Working knowledge</span></div><div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="skill-fill h-full bg-accent2 rounded-full w-[68%]"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-2"><span>SQL / Databases</span><span class="text-muted">Working knowledge</span></div><div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="skill-fill h-full bg-accent2 rounded-full w-[70%]"></div></div></div>
+            <div><div class="flex justify-between text-sm mb-2"><span>Basic Networking</span><span class="text-muted">Foundation</span></div><div class="h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="skill-fill h-full bg-accent2 rounded-full w-[60%]"></div></div></div>
+          </div>
+          <div class="reveal">
+            <h3 class="font-semibold text-lg mb-6">Design &amp; other strengths</h3>
+            <div class="flex flex-wrap gap-3">
+              <span class="rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-sm">Adobe Photoshop</span>
+              <span class="rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-sm">Adobe Illustrator</span>
+              <span class="rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-sm">Graphic Design</span>
+              <span class="rounded-full border border-white/10 bg-panel px-4 py-2 text-sm">Basic Networking</span>
+              <span class="rounded-full border border-white/10 bg-panel px-4 py-2 text-sm">Data Structures &amp; Algorithms</span>
+              <span class="rounded-full border border-white/10 bg-panel px-4 py-2 text-sm">Problem-solving</span>
+              <span class="rounded-full border border-white/10 bg-panel px-4 py-2 text-sm">Statistical Data Analysis</span>
+              <span class="rounded-full border border-white/10 bg-panel px-4 py-2 text-sm">Teamwork</span>
+              <span class="rounded-full border border-white/10 bg-panel px-4 py-2 text-sm">Communication</span>
+              <span class="rounded-full border border-white/10 bg-panel px-4 py-2 text-sm">Self-learning</span>
+              <span class="rounded-full border border-white/10 bg-panel px-4 py-2 text-sm">Microsoft Office</span>
+              <span class="rounded-full border border-white/10 bg-panel px-4 py-2 text-sm">Git &amp; GitHub</span>
+            </div>
+            <div class="mt-9 rounded-2xl border border-accent/25 bg-accent/10 p-5">
+              <p class="text-sm font-semibold">Languages</p>
+              <div class="flex justify-between mt-4 text-sm"><span>Khmer</span><span class="text-muted">Native</span></div>
+              <div class="flex justify-between mt-2 text-sm"><span>English</span><span class="text-muted">Intermediate</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-24 bg-[#101318]/80 border-y border-white/5">
+      <div class="max-w-6xl mx-auto px-5 md:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 reveal">
+          <div>
+            <p class="text-accent2 text-xs tracking-[.25em] uppercase font-bold">03 / Selected work</p>
+            <h2 class="display text-3xl md:text-4xl font-bold mt-4">Projects &amp; practice.</h2>
+            <p class="text-muted mt-4 max-w-xl leading-7">A collection of live deployed web projects and repositories built during my studies.</p>
+          </div>
+          <a href="https://github.com/chanvys/" target="_blank" rel="noopener" class="text-sm text-slate-300 hover:text-white underline underline-offset-4">Visit GitHub ↗</a>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5 mt-12">
+          <article class="project-card reveal rounded-2xl overflow-hidden border border-white/10 bg-panel group">
+            <div class="h-48 bg-gradient-to-br from-[#3a1b20] via-[#25171d] to-[#15191f] p-6 flex flex-col justify-between">
+              <div class="flex justify-between text-xs text-white/50"><span>WEB PROJECT</span><span>01</span></div>
+              <div class="flex items-end justify-between"><div><p class="text-xs text-accent2 uppercase tracking-widest">Live demo</p><h3 class="display text-2xl font-bold mt-2">KohpiCofe</h3></div><span class="text-5xl text-white/20">☕</span></div>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-muted leading-6">A coffee shop web project deployed on Vercel.</p>
+              <div class="flex flex-wrap gap-2 mt-5"><span class="text-xs bg-white/5 px-3 py-1.5 rounded-full">HTML / CSS / JS</span><span class="text-xs bg-white/5 px-3 py-1.5 rounded-full">Vercel</span></div>
+              <div class="mt-6 flex justify-between items-center"><a class="text-xs text-muted hover:text-white" href="https://github.com/chanvys/" target="_blank" rel="noopener">GitHub</a><a class="project-arrow text-sm font-semibold" href="https://kohpicofe.vercel.app/" target="_blank" rel="noopener">Live Demo ↗</a></div>
+            </div>
+          </article>
+          <article class="project-card reveal rounded-2xl overflow-hidden border border-white/10 bg-panel group">
+            <div class="h-48 bg-gradient-to-br from-[#1b2d37] via-[#17232b] to-[#15191f] p-6 flex flex-col justify-between">
+              <div class="flex justify-between text-xs text-white/50"><span>REACT APP</span><span>02</span></div>
+              <div class="flex items-end justify-between"><div><p class="text-xs text-sky-300 uppercase tracking-widest">Frontend project</p><h3 class="display text-2xl font-bold mt-2">React Web App</h3></div><span class="text-5xl text-white/20">⌘</span></div>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-muted leading-6">Interactive frontend application built with React and deployed on Vercel.</p>
+              <div class="flex flex-wrap gap-2 mt-5"><span class="text-xs bg-white/5 px-3 py-1.5 rounded-full">React</span><span class="text-xs bg-white/5 px-3 py-1.5 rounded-full">Vercel</span></div>
+              <div class="mt-6 flex justify-between items-center"><a class="text-xs text-muted hover:text-white" href="https://github.com/chanvys/" target="_blank" rel="noopener">GitHub</a><a class="project-arrow text-sm font-semibold" href="https://react-wlij.vercel.app/" target="_blank" rel="noopener">Live Demo ↗</a></div>
+            </div>
+          </article>
+          <article class="project-card reveal rounded-2xl overflow-hidden border border-white/10 bg-panel group">
+            <div class="h-48 bg-gradient-to-br from-[#29301d] via-[#202719] to-[#15191f] p-6 flex flex-col justify-between">
+              <div class="flex justify-between text-xs text-white/50"><span>WEB PROJECT</span><span>03</span></div>
+              <div class="flex items-end justify-between"><div><p class="text-xs text-lime-300 uppercase tracking-widest">Travel &amp; tour</p><h3 class="display text-2xl font-bold mt-2">Tour Jet</h3></div><span class="text-5xl text-white/20">✈</span></div>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-muted leading-6">A tour and travel website project hosted on Vercel.</p>
+              <div class="flex flex-wrap gap-2 mt-5"><span class="text-xs bg-white/5 px-3 py-1.5 rounded-full">Web Development</span><span class="text-xs bg-white/5 px-3 py-1.5 rounded-full">Vercel</span></div>
+              <div class="mt-6 flex justify-between items-center"><a class="text-xs text-muted hover:text-white" href="https://github.com/chanvys/" target="_blank" rel="noopener">GitHub</a><a class="project-arrow text-sm font-semibold" href="https://tour-jet.vercel.app/" target="_blank" rel="noopener">Live Demo ↗</a></div>
+            </div>
+          </article>
+          <article class="project-card reveal rounded-2xl overflow-hidden border border-white/10 bg-panel group">
+            <div class="h-48 bg-gradient-to-br from-[#2e2138] via-[#22192a] to-[#15191f] p-6 flex flex-col justify-between">
+              <div class="flex justify-between text-xs text-white/50"><span>PRACTICUM</span><span>04</span></div>
+              <div class="flex items-end justify-between"><div><p class="text-xs text-purple-300 uppercase tracking-widest">Academic project</p><h3 class="display text-2xl font-bold mt-2">Practicum Project</h3></div><span class="text-5xl text-white/20">▦</span></div>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-muted leading-6">University practicum project showcasing practical development skills.</p>
+              <div class="flex flex-wrap gap-2 mt-5"><span class="text-xs bg-white/5 px-3 py-1.5 rounded-full">Practicum</span><span class="text-xs bg-white/5 px-3 py-1.5 rounded-full">Vercel</span></div>
+              <div class="mt-6 flex justify-between items-center"><a class="text-xs text-muted hover:text-white" href="https://github.com/chanvys/" target="_blank" rel="noopener">GitHub</a><a class="project-arrow text-sm font-semibold" href="https://practicum-mys7.vercel.app/" target="_blank" rel="noopener">Live Demo ↗</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="designs" class="py-24">
+      <div class="max-w-6xl mx-auto px-5 md:px-8">
+        <div class="reveal">
+          <p class="text-accent2 text-xs tracking-[.25em] uppercase font-bold">04 / Adobe Photoshop Gallery</p>
+          <h2 class="display text-3xl md:text-4xl font-bold mt-4">Graphic Design Projects.</h2>
+          <p class="text-muted mt-4 max-w-xl leading-7">A showcase of posters, photo manipulations, social media banners, and product visuals created in Adobe Photoshop (exported from PSD).</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+          <figure class="reveal rounded-2xl overflow-hidden border border-white/10 bg-panel group">
+            <div class="aspect-square bg-[#0b0d10] overflow-hidden">
+              <img src="assets/adobe/Unit3_1.jpg" alt="Cinema Coming Soon Poster" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+            </div>
+            <figcaption class="p-4"><p class="text-sm font-semibold">Cinema Poster</p><p class="text-xs text-muted mt-1">Unit3_1 · Composite</p></figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl overflow-hidden border border-white/10 bg-panel group">
+            <div class="aspect-square bg-[#0b0d10] overflow-hidden">
+              <img src="assets/adobe/Unit4.jpg" alt="5Star Restaurant Food Flyer" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+            </div>
+            <figcaption class="p-4"><p class="text-sm font-semibold">Restaurant Flyer</p><p class="text-xs text-muted mt-1">Unit4 · Promo Design</p></figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl overflow-hidden border border-white/10 bg-panel group">
+            <div class="aspect-square bg-[#0b0d10] overflow-hidden">
+              <img src="assets/adobe/Unit5.jpg" alt="Blue Sneaker Product Ad" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+            </div>
+            <figcaption class="p-4"><p class="text-sm font-semibold">Sneaker Product Ad</p><p class="text-xs text-muted mt-1">Unit5 · E-commerce</p></figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl overflow-hidden border border-white/10 bg-panel group">
+            <div class="aspect-square bg-[#0b0d10] overflow-hidden">
+              <img src="assets/adobe/Unit5_2.jpg" alt="Corporate Design Services Flyer" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+            </div>
+            <figcaption class="p-4"><p class="text-sm font-semibold">Corporate Services Flyer</p><p class="text-xs text-muted mt-1">Unit5_2 · Layout</p></figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl overflow-hidden border border-white/10 bg-panel group">
+            <div class="aspect-square bg-[#0b0d10] overflow-hidden">
+              <img src="assets/adobe/Unit5_3.jpg" alt="Ice Steak Social Media Poster" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+            </div>
+            <figcaption class="p-4"><p class="text-sm font-semibold">Ice / Steak Poster</p><p class="text-xs text-muted mt-1">Unit5_3 · Social Media</p></figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl overflow-hidden border border-white/10 bg-panel group">
+            <div class="aspect-square bg-[#0b0d10] overflow-hidden">
+              <img src="assets/adobe/Unit5-4.jpg" alt="Chatime Beverage Promo" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+            </div>
+            <figcaption class="p-4"><p class="text-sm font-semibold">Beverage Promo</p><p class="text-xs text-muted mt-1">Unit5-4 · Khmer Typography</p></figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl overflow-hidden border border-white/10 bg-panel group">
+            <div class="aspect-square bg-[#0b0d10] overflow-hidden">
+              <img src="assets/adobe/Unit5_5.jpg" alt="Coffee Table Visual" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+            </div>
+            <figcaption class="p-4"><p class="text-sm font-semibold">Coffee Scene</p><p class="text-xs text-muted mt-1">Unit5_5 · Photo Editing</p></figcaption>
+          </figure>
+          <figure class="reveal rounded-2xl overflow-hidden border border-white/10 bg-panel group">
+            <div class="aspect-square bg-[#0b0d10] overflow-hidden">
+              <img src="assets/adobe/movie2.jpg" alt="Out of Frame Elephant Photo Manipulation" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+            </div>
+            <figcaption class="p-4"><p class="text-sm font-semibold">Out-of-Frame Manipulation</p><p class="text-xs text-muted mt-1">movie2 · 3D Frame Effect</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="py-24 bg-[#101318]/80 border-t border-white/5">
+      <div class="max-w-6xl mx-auto px-5 md:px-8">
+        <div class="reveal"><p class="text-accent2 text-xs tracking-[.25em] uppercase font-bold">05 / Education</p><h2 class="display text-3xl md:text-4xl font-bold mt-4">My learning journey.</h2></div>
+        <div class="mt-12 max-w-3xl border-l border-white/10 ml-2 pl-8 space-y-10">
+          <div class="reveal relative"><span class="absolute -left-[2.42rem] top-1 w-3 h-3 rounded-full bg-accent2 ring-4 ring-accent/20"></span><p class="text-xs text-accent2 font-bold tracking-widest">2024 — PRESENT</p><h3 class="text-xl font-semibold mt-2">Bachelor's Degree · Information Technology</h3><p class="text-muted mt-2">Royal University of Phnom Penh (RUPP)</p><p class="text-sm text-muted leading-7 mt-3">Currently in my third year, building knowledge across programming, databases, algorithms, PHP &amp; Laravel, Kotlin + Firebase mobile development, graphic design, and basic networking.</p></div>
+          <div class="reveal relative"><span class="absolute -left-[2.42rem] top-1 w-3 h-3 rounded-full bg-slate-500 ring-4 ring-white/5"></span><p class="text-xs text-muted font-bold tracking-widest">CURRENT GOAL</p><h3 class="text-xl font-semibold mt-2">Project Practicum &amp; Portfolio Development</h3><p class="text-sm text-muted leading-7 mt-3">Strengthening practical experience by planning, developing, documenting, and publishing projects independently and collaboratively.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-24 border-t border-white/5">
+      <div class="max-w-6xl mx-auto px-5 md:px-8">
+        <div class="reveal rounded-3xl border border-white/10 bg-gradient-to-br from-[#1b2028] to-[#12151a] p-8 md:p-14 relative overflow-hidden">
+          <div class="absolute -right-20 -top-28 w-80 h-80 bg-accent/20 blur-3xl rounded-full"></div>
+          <div class="relative max-w-2xl">
+            <p class="text-accent2 text-xs tracking-[.25em] uppercase font-bold">06 / Get in touch</p>
+            <h2 class="display text-4xl md:text-5xl font-bold mt-5 leading-tight">Have a project or opportunity in mind?</h2>
+            <p class="text-muted leading-8 mt-5">I'm open to learning opportunities, student collaborations, and conversations about technology and projects.</p>
+            <div class="flex flex-wrap gap-3 mt-9">
+              <a href="mailto:chanvyben9@gmail.com" class="rounded-full bg-accent hover:bg-accent2 transition px-6 py-3 text-sm font-semibold">Email me ↗</a>
+              <button id="copyEmail" class="rounded-full border border-white/15 hover:border-white/40 transition px-6 py-3 text-sm font-semibold">Copy email</button>
+            </div>
+            <p id="copyStatus" class="text-xs text-emerald-400 mt-3 h-4" aria-live="polite"></p>
+          </div>
+        </div>
+        <footer class="flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted pt-9">
+          <p>© <span id="year"></span> Ben Chanvy. Built with HTML, Tailwind CSS &amp; JavaScript.</p>
+          <div class="flex gap-5"><a href="https://github.com/chanvys/" target="_blank" rel="noopener" class="hover:text-white">GitHub ↗</a><a href="mailto:chanvyben9@gmail.com" class="hover:text-white">Email ↗</a></div>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
